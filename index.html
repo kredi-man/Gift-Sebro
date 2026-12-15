@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17212b">
+  <title>CATATAN PENGELUARAN GIFT SEBRO ITC BSD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="adminLoginDialog" class="modal login-modal">
+    <form id="loginForm" class="modal-card">
+      <div class="modal-head">
+        <div><p class="eyebrow">AREA ADMIN</p><h3>Login Administrator</h3></div>
+        <button type="button" class="icon-btn" data-close="adminLoginDialog" aria-label="Tutup">×</button>
+      </div>
+      <p class="muted small">Halaman laporan dapat dilihat siapa saja. Login hanya diperlukan untuk mengelola catatan.</p>
+      <label>Email admin<input id="loginEmail" type="email" autocomplete="username" placeholder="email admin" required></label>
+      <label>Password admin<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
+      <button class="btn btn-primary full" type="submit">Login Admin</button>
+    </form>
+  </dialog>
+
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark small">CG</div>
+        <div><strong>CATATAN GIFT</strong><small>SEBRO ITC BSD</small></div>
+      </div>
+      <nav class="nav-list" aria-label="Navigasi utama">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="records"><span>▤</span> Catatan Kegiatan</button>
+        <button class="nav-link" data-page="members"><span>♙</span> Data Anggota</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Laporan Bulanan</button>
+        <button class="nav-link" data-page="payments"><span>◇</span> Pembayaran</button>
+        <button class="nav-link admin-only" data-page="activity"><span>◷</span> Aktivitas Admin</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini admin-only hidden"><div class="avatar" id="userAvatar">A</div><div><strong id="userEmail">Administrator</strong><small id="userRole">Admin aktif</small></div></div>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MONITORING PENGELUARAN</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="top-actions"><span class="live-dot">● Online</span><button id="adminLoginBtn" class="btn btn-primary btn-small">Login Admin</button><button id="mobileMenu" class="icon-btn" aria-label="Buka menu">☰</button></div>
+      </header>
+      <div id="pageContent" class="page-content">
+        <div class="loading">Memuat data...</div>
+      </div>
+      <footer>CATATAN PENGELUARAN GIFT SEBRO ITC BSD <span>·</span> Waktu Indonesia Barat (WIB)</footer>
+    </section>
+  </div>
+
+  <dialog id="recordDialog" class="modal">
+    <form id="recordForm" class="modal-card">
+      <div class="modal-head"><div><p class="eyebrow">FORM ADMIN</p><h3 id="recordDialogTitle">Tambah kegiatan</h3></div><button type="button" class="icon-btn" data-close="recordDialog">×</button></div>
+      <input id="recordId" type="hidden">
+      <div class="form-grid">
+        <label>Nama anggota <select id="recordMember" required><option value="">Pilih anggota</option></select></label>
+        <label>Tanggal kegiatan <input id="recordDate" type="date" required></label>
+        <label class="span-2">Alamat / lokasi sebar brosur <input id="recordAddress" maxlength="500" placeholder="Contoh: Area BSD, Tangerang Selatan" required></label>
+        <label class="span-2">Catatan tambahan <textarea id="recordNotes" rows="2" placeholder="Keterangan opsional"></textarea></label>
+      </div>
+      <div class="section-line"><strong>Barang yang dikeluarkan</strong><button id="addItemBtn" type="button" class="btn btn-soft btn-small">+ Tambah barang</button></div>
+      <div id="itemRows" class="item-rows"></div>
+      <div class="total-strip"><span id="totalQty">0 barang</span><strong id="totalAmount">Rp0</strong></div>
+      <label class="upload-label">Foto dokumentasi <input id="recordPhotos" type="file" accept="image/*" multiple><small>JPG, PNG atau WebP. Kompresi gambar dilakukan sebelum upload.</small></label>
+      <div id="existingPhotos" class="photo-preview"></div>
+      <label>Status pembayaran
+        <select id="paymentStatus"><option value="unpaid">Belum Bayar</option><option value="paid">Lunas</option></select>
+      </label>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" data-close="recordDialog">Batal</button><button class="btn btn-primary" type="submit">Simpan Catatan</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="modal">
+    <div class="modal-card">
+      <div class="modal-head"><div><p class="eyebrow">DETAIL KEGIATAN</p><h3 id="detailTitle">Rincian kegiatan</h3></div><button class="icon-btn" data-close="detailDialog">×</button></div>
+      <div id="detailBody"></div>
+    </div>
+  </dialog>
+</body>
+</html>
