@@ -1,0 +1,1798 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Catatan pengeluaran gift dan monitoring pembayaran kegiatan Sebro ITC BSD.">
+  <title>Catatan Gift · Sebro ITC BSD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f6f8fb;
+      --surface: #ffffff;
+      --surface-2: #f3f6fa;
+      --border: #e4eaf0;
+      --border-strong: #d3dde6;
+      --text: #0f1b26;
+      --text-2: #4a5c6b;
+      --text-3: #8496a4;
+      --primary: #1a7f6b;
+      --primary-hover: #146957;
+      --primary-soft: #e6f4f0;
+      --accent: #3b82f6;
+      --accent-soft: #eaf2fe;
+      --success: #16a34a;
+      --success-soft: #e8f7ee;
+      --warning: #b45309;
+      --warning-soft: #fef3e2;
+      --danger: #dc2626;
+      --danger-soft: #fdecec;
+      --shadow-sm: 0 1px 2px rgba(15, 27, 38, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 27, 38, 0.06);
+      --shadow-lg: 0 16px 48px rgba(15, 27, 38, 0.12);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    :root[data-theme="dark"] {
+      --bg: #0c1218;
+      --bg-soft: #101820;
+      --surface: #141d26;
+      --surface-2: #1a2530;
+      --border: #233240;
+      --border-strong: #2e4254;
+      --text: #e8f0f6;
+      --text-2: #a3b3c2;
+      --text-3: #6e8091;
+      --primary: #34d3b0;
+      --primary-hover: #2bbd9d;
+      --primary-soft: #12332c;
+      --accent: #60a5fa;
+      --accent-soft: #13263d;
+      --success: #4ade80;
+      --success-soft: #143325;
+      --warning: #fbbf24;
+      --warning-soft: #33270f;
+      --danger: #f87171;
+      --danger-soft: #331c1c;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-soft);
+      color: var(--text);
+      font: 14px/1.55 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .hidden { display: none !important; }
+    .muted { color: var(--text-2); }
+    .small { font-size: 12px; }
+    .eyebrow {
+      font-size: 11px; letter-spacing: 0.08em; font-weight: 700;
+      color: var(--text-3); margin: 0 0 6px; text-transform: uppercase;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .app-shell { min-height: 100vh; display: flex; }
+    .sidebar {
+      width: 248px; position: fixed; inset: 0 auto 0 0;
+      background: var(--surface); border-right: 1px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; z-index: 20;
+      transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+    }
+    .side-brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 26px; }
+    .brand-mark {
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border-radius: 11px; background: var(--primary); color: #fff;
+      font: 800 14px ui-sans-serif; flex: none;
+    }
+    .side-brand strong, .side-brand small { display: block; }
+    .side-brand strong { font-size: 13px; letter-spacing: -0.01em; font-weight: 800; }
+    .side-brand small { font-size: 10px; color: var(--text-3); margin-top: 2px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .nav-list { display: grid; gap: 3px; }
+    .nav-link {
+      border: 0; background: transparent; color: var(--text-2); text-align: left;
+      padding: 10px 12px; border-radius: var(--radius-sm); display: flex; gap: 11px;
+      align-items: center; font-weight: 600; font-size: 13px;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .nav-link span { width: 18px; text-align: center; font-size: 15px; color: var(--text-3); transition: color 0.15s var(--ease); }
+    .nav-link:hover { background: var(--surface-2); color: var(--text); }
+    .nav-link.active { background: var(--primary-soft); color: var(--primary); }
+    .nav-link.active span { color: var(--primary); }
+
+    .sidebar-bottom { margin-top: auto; }
+    .user-mini {
+      display: flex; gap: 10px; align-items: center; padding: 12px 8px 4px;
+      border-top: 1px solid var(--border); margin-top: 12px;
+    }
+    .user-mini strong, .user-mini small { display: block; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .user-mini strong { font-size: 12px; font-weight: 600; }
+    .user-mini small { font-size: 10px; color: var(--text-3); margin-top: 2px; }
+    .avatar {
+      width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 12px; flex: none;
+    }
+    .avatar.large { width: 40px; height: 40px; font-size: 15px; }
+
+    .main-area { margin-left: 248px; width: calc(100% - 248px); min-height: 100vh; display: flex; flex-direction: column; }
+    .topbar {
+      min-height: 68px; background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 12px clamp(16px, 2.5vw, 32px); display: flex; justify-content: space-between;
+      align-items: center; gap: 12px; position: sticky; top: 0; z-index: 10;
+      transition: background 0.25s var(--ease);
+    }
+    .topbar h2 { font-size: 18px; line-height: 1.2; margin: 0; letter-spacing: -0.02em; font-weight: 700; }
+    .topbar .eyebrow { margin-bottom: 3px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .live-dot { font-size: 11px; color: var(--success); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; }
+    .live-dot::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 2.2s ease-in-out infinite; }
+    .live-dot.offline { color: var(--danger); }
+
+    .theme-toggle {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
+      border-radius: var(--radius-sm); width: 36px; height: 36px; font-size: 15px;
+      display: grid; place-items: center;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .theme-toggle:hover { background: var(--surface-2); color: var(--text); }
+
+    .page-content {
+      padding: clamp(16px, 2.2vw, 28px); max-width: 1360px; width: 100%;
+      margin: 0 auto; flex: 1; animation: fadeIn 0.25s var(--ease) both;
+    }
+    .main-area footer {
+      padding: 14px clamp(16px, 2.5vw, 32px); color: var(--text-3);
+      font-size: 10px; letter-spacing: 0.04em; border-top: 1px solid var(--border);
+    }
+    .main-area footer span { padding: 0 4px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-card, .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+      transition: background 0.25s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .stat-card { padding: 16px; animation: riseIn 0.3s var(--ease) both; }
+    .stat-card:nth-child(1) { animation-delay: 0.03s; }
+    .stat-card:nth-child(2) { animation-delay: 0.06s; }
+    .stat-card:nth-child(3) { animation-delay: 0.09s; }
+    .stat-card:nth-child(4) { animation-delay: 0.12s; }
+    .stat-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .stat-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--primary-soft);
+      color: var(--primary); display: grid; place-items: center; font-size: 15px; margin-bottom: 12px;
+    }
+    .stat-card p { color: var(--text-2); font-size: 11px; margin: 0 0 4px; }
+    .stat-card strong { font-size: clamp(17px, 1.8vw, 21px); letter-spacing: -0.02em; font-weight: 700; }
+
+    .panel { padding: clamp(14px, 1.6vw, 20px); margin-bottom: 14px; }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .panel-head h3, .modal-head h3 { font-size: 15px; margin: 0; letter-spacing: -0.01em; font-weight: 700; }
+    .panel-head p { margin: 0 0 3px; }
+
+    .btn {
+      border: 1px solid transparent; border-radius: var(--radius-sm); padding: 8px 13px;
+      font-weight: 600; font-size: 12px;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease), border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: wait; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-soft:hover { background: var(--surface-2); border-color: var(--border-strong); }
+    .btn-ghost { background: transparent; color: var(--text-2); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+    .btn-danger:hover { filter: brightness(0.96); }
+    .btn-small { padding: 6px 10px; font-size: 11px; }
+    .full { width: 100%; justify-content: center; }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--surface); border-radius: var(--radius-sm);
+      width: 34px; height: 34px; font-size: 18px; color: var(--text-2);
+      display: grid; place-items: center; transition: background 0.15s var(--ease), color 0.15s var(--ease);
+    }
+    .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+    .topbar .icon-btn { display: none; }
+
+    .activity-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); }
+    .activity-row:first-child { border-top: 0; padding-top: 0; }
+    .activity-thumb {
+      width: 44px; height: 44px; border-radius: 9px; background: var(--surface-2);
+      overflow: hidden; display: grid; place-items: center; color: var(--text-3); font-size: 17px; flex: none;
+    }
+    .activity-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .activity-info { min-width: 0; flex: 1; }
+    .activity-info strong { font-size: 13px; font-weight: 600; }
+    .activity-info p { font-size: 11px; color: var(--text-2); margin: 3px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .activity-info small { font-size: 10px; color: var(--text-3); }
+    .activity-value { text-align: right; white-space: nowrap; }
+    .activity-value strong { display: block; font-size: 12px; font-weight: 700; }
+    .text-btn { background: none; border: 0; color: var(--primary); font-size: 11px; font-weight: 600; padding: 4px 0; }
+    .text-btn:hover { text-decoration: underline; }
+
+    .pill {
+      display: inline-block; padding: 4px 9px; border-radius: 20px;
+      background: var(--surface-2); color: var(--text-2); font-size: 10px;
+      font-weight: 600; border: 1px solid var(--border);
+    }
+    .status { display: inline-block; padding: 4px 9px; border-radius: 20px; font-size: 10px; font-weight: 600; border: 1px solid transparent; }
+    .status.paid { background: var(--success-soft); color: var(--success); }
+    .status.unpaid { background: var(--warning-soft); color: var(--warning); }
+
+    .progress-row { display: flex; justify-content: space-between; font-size: 12px; margin: 10px 0; }
+    .progress { height: 7px; border-radius: 10px; background: var(--surface-2); overflow: hidden; }
+    .progress i { display: block; height: 100%; background: var(--primary); border-radius: 10px; transition: width 0.5s var(--ease); }
+    .toolbar { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .toolbar input { flex: 1; min-width: 150px; }
+
+    .member-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .member-card {
+      display: flex; align-items: center; gap: 11px; padding: 13px;
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      background: var(--surface); transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+    }
+    .member-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .member-main { flex: 1; min-width: 0; }
+    .member-main strong, .member-main small, .member-total strong, .member-total small { display: block; }
+    .member-main strong { font-size: 13px; font-weight: 600; }
+    .member-main small, .member-total small { font-size: 10px; color: var(--text-3); margin-top: 3px; }
+    .member-total { text-align: right; }
+    .member-total strong { font-size: 12px; font-weight: 700; }
+    .member-actions { display: flex; gap: 5px; margin-top: 6px; justify-content: flex-end; align-items: center; }
+    .member-actions .icon-btn { width: 28px; height: 28px; font-size: 13px; }
+    .inline-form { display: flex; gap: 8px; margin-top: 14px; }
+    .inline-form input { flex: 1; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+    th {
+      text-align: left; color: var(--text-3); font-size: 10px;
+      text-transform: uppercase; letter-spacing: 0.05em; background: var(--surface-2); font-weight: 700;
+    }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 12px; }
+    td { color: var(--text); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: var(--surface-2); }
+
+    .subheading { font-size: 13px; font-weight: 700; margin: 20px 0 10px; }
+    .empty-state { text-align: center; padding: 36px 15px; color: var(--text-3); }
+    .empty-state div { font-size: 26px; margin-bottom: 6px; }
+    .empty-state strong { font-size: 12px; font-weight: 500; }
+    .loading { text-align: center; padding: 40px; color: var(--text-3); }
+
+    .modal { border: 0; padding: 0; background: transparent; width: min(640px, calc(100% - 24px)); max-height: 92vh; }
+    .modal::backdrop { background: rgba(8, 15, 22, 0.55); backdrop-filter: blur(3px); }
+    .modal[open] { animation: modalIn 0.22s var(--ease) both; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px; max-height: 92vh; overflow: auto; box-shadow: var(--shadow-lg);
+      color: var(--text); transition: background 0.25s var(--ease);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .span-2 { grid-column: span 2; }
+    label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      background: var(--surface); padding: 9px 11px; outline: none; color: var(--text);
+      font-size: 12px; transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+    }
+    input::placeholder, textarea::placeholder { color: var(--text-3); }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    select option { background: var(--surface); color: var(--text); }
+    textarea { resize: vertical; }
+
+    .section-line { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 8px; font-size: 12px; font-weight: 600; }
+    .item-rows { display: grid; gap: 7px; }
+    .item-row { display: grid; grid-template-columns: minmax(120px, 1fr) 70px 90px 30px; gap: 7px; align-items: center; }
+    .item-row input { min-width: 0; }
+    .item-price { font-size: 10px; color: var(--text-3); text-align: right; }
+    .remove-item {
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--danger);
+      border-radius: var(--radius-sm); height: 32px; font-size: 17px; transition: background 0.15s var(--ease);
+    }
+    .remove-item:hover { background: var(--danger-soft); border-color: transparent; }
+    .total-strip {
+      display: flex; justify-content: space-between; align-items: center; padding: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius-md);
+      margin: 12px 0 14px; font-size: 12px;
+    }
+    .total-strip strong { font-size: 16px; }
+    .upload-label { padding: 12px; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); margin-bottom: 12px; }
+    .upload-label small { font-size: 10px; color: var(--text-3); font-weight: 400; }
+    .photo-preview, .detail-photos { display: flex; gap: 7px; flex-wrap: wrap; margin: 8px 0; }
+    .photo-chip { position: relative; }
+    .photo-chip img { width: 58px; height: 58px; object-fit: cover; border-radius: 7px; }
+    .photo-chip button {
+      position: absolute; right: -5px; top: -5px; border: 0; border-radius: 50%;
+      background: var(--text); color: var(--surface); width: 18px; height: 18px; font-size: 12px;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .detail-meta { display: grid; gap: 5px; color: var(--text-2); font-size: 12px; }
+    .detail-items { margin-top: 14px; border-top: 1px solid var(--border); }
+    .detail-items div, .detail-total { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+    .detail-total { font-weight: 700; background: var(--surface-2); padding: 12px; margin-top: 8px; border: 0; border-radius: var(--radius-sm); }
+    .detail-photos img { width: calc(33.333% - 5px); aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+
+    .audit-row { display: grid; grid-template-columns: 1fr auto; gap: 4px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+    .audit-row span, .audit-row small { color: var(--text-3); }
+    .audit-row small { grid-column: 1 / -1; }
+
+    .notice { padding: 11px; border-radius: var(--radius-sm); font-size: 12px; line-height: 1.5; margin-bottom: 12px; }
+    .notice.warning { background: var(--warning-soft); color: var(--warning); }
+
+    .toast {
+      position: fixed; right: 16px; top: 14px; z-index: 60; background: var(--text); color: var(--surface);
+      padding: 10px 14px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 500;
+      opacity: 0; transform: translateY(-6px); pointer-events: none;
+      transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+      max-width: min(400px, calc(100% - 32px)); box-shadow: var(--shadow-md);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { background: var(--danger); color: #fff; }
+
+    .login-modal { width: min(100% - 24px, 400px); }
+    .login-modal .modal-card { display: grid; gap: 13px; }
+    .login-modal .modal-head { margin-bottom: 0; }
+    #loginFeedback { min-height: 16px; margin: 0; line-height: 1.45; }
+    #loginFeedback.error { color: var(--danger); }
+    #loginFeedback.success { color: var(--success); }
+
+    .gift-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    .gift-card {
+      display: flex; align-items: center; gap: 10px; padding: 12px;
+      border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface);
+      transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+    }
+    .gift-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+    .gift-icon {
+      width: 36px; height: 36px; border-radius: 9px; background: var(--accent-soft);
+      color: var(--accent); display: grid; place-items: center; font-size: 15px; flex: none;
+    }
+    .gift-info { flex: 1; min-width: 0; }
+    .gift-info strong { display: block; font-size: 12px; font-weight: 600; }
+    .gift-info small { display: block; font-size: 10px; color: var(--text-3); margin-top: 2px; }
+    .gift-stock { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 20px; background: var(--success-soft); color: var(--success); white-space: nowrap; }
+    .gift-stock.low { background: var(--warning-soft); color: var(--warning); }
+    .gift-stock.out { background: var(--danger-soft); color: var(--danger); }
+    .gift-actions { display: flex; gap: 4px; flex: none; }
+    .gift-actions .icon-btn { width: 28px; height: 28px; font-size: 13px; }
+
+    .chart-wrap { position: relative; width: 100%; height: 230px; margin-top: 8px; }
+    .chart-wrap canvas { width: 100% !important; height: 100% !important; display: block; }
+    .chart-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 11px; color: var(--text-2); }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .chart-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    @media (max-width: 1100px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .page-content { padding: 18px; }
+      .topbar { padding: 12px 18px; }
+    }
+    @media (max-width: 820px) {
+      .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-lg); }
+      .sidebar.open { transform: translateX(0); }
+      .main-area { margin-left: 0; width: 100%; }
+      .topbar { min-height: 60px; padding: 10px 14px; }
+      .topbar .icon-btn { display: grid; }
+      .topbar h2 { font-size: 16px; }
+      .page-content { padding: 13px; }
+      .stats-grid { gap: 8px; }
+      .stat-card { padding: 12px; }
+      .stat-card strong { font-size: 15px; }
+      .panel { padding: 13px; }
+      .member-list { grid-template-columns: 1fr; }
+      .panel-head.wrap { align-items: flex-start; flex-wrap: wrap; }
+      .form-grid { grid-template-columns: 1fr; }
+      .span-2 { grid-column: auto; }
+      .item-row { grid-template-columns: minmax(85px, 1fr) 54px 68px 28px; gap: 5px; }
+      .item-row input { padding: 8px 6px; font-size: 11px; }
+      .item-price { font-size: 9px; }
+      .activity-thumb { width: 40px; height: 40px; }
+      .main-area footer { padding: 12px 14px; font-size: 9px; }
+      .modal-card { padding: 16px; }
+      .live-dot { display: none; }
+      .gift-grid { grid-template-columns: 1fr; }
+      .chart-wrap { height: 190px; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .topbar h2 { font-size: 15px; }
+      .panel-head { flex-wrap: wrap; }
+      .toolbar { flex-direction: column; }
+      .toolbar input { min-width: 100%; }
+      .btn { padding: 8px 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script>
+    window.APP_CONFIG = {
+      SUPABASE_URL: "https://frbbmlbpbwvckbycqift.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable_fcQq9rQlr2wXszwG-_4QCg_VTP6xNIu",
+      STORAGE_BUCKET: "gift-photos",
+      UNIT_PRICE: 25000,
+      TIME_ZONE: "Asia/Jakarta",
+      WHATSAPP_COUNTRY_CODE: "62"
+    };
+  </script>
+  <script defer>
+    (() => {
+      "use strict";
+      const cfg = window.APP_CONFIG || {};
+      const $ = (s, root = document) => root.querySelector(s);
+      const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+      const rupiah = n => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(n || 0));
+      const dateFmt = d => d ? new Date(`${d}T00:00:00+07:00`).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Jakarta" }) : "-";
+      let db, session, profile, members = [], activities = [], itemsByActivity = {}, gifts = [], currentPage = "dashboard", editingPhotos = [];
+      let addingMember = false;
+
+      const toast = (msg, bad = false) => {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.className = `toast show ${bad ? "error" : ""}`;
+        setTimeout(() => el.className = "toast", 3000);
+      };
+      const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const isAdmin = () => profile?.role === "admin";
+      const todayWIB = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+      const money = n => rupiah(n);
+      const showApp = () => { $("#appScreen").classList.remove("hidden"); };
+
+      function initTheme() {
+        const saved = localStorage.getItem("gift-theme");
+        const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+        $("#themeToggle").textContent = theme === "dark" ? "☀" : "☾";
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0c1218" : "#ffffff");
+      }
+      function toggleTheme() {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("gift-theme", next);
+        $("#themeToggle").textContent = next === "dark" ? "☀" : "☾";
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", next === "dark" ? "#0c1218" : "#ffffff");
+        if (currentPage === "dashboard") drawDashboardChart();
+      }
+
+      function syncAdminUI() {
+        $$(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin()));
+        $("#adminLoginBtn").textContent = isAdmin() ? "Keluar Admin" : "Login Admin";
+        $("#adminLoginBtn").classList.toggle("btn-ghost", isAdmin());
+        $("#adminLoginBtn").classList.toggle("btn-primary", !isAdmin());
+        if (isAdmin()) {
+          $("#userEmail").textContent = profile.full_name || profile.email || "Administrator";
+          $("#userRole").textContent = "Administrator";
+          $("#userAvatar").textContent = (profile.full_name || profile.email || "A").charAt(0).toUpperCase();
+        }
+      }
+
+      const requireConfig = () => {
+        if (!window.supabase || !cfg.SUPABASE_URL || cfg.SUPABASE_URL.includes("PASTE_") || !cfg.SUPABASE_ANON_KEY || cfg.SUPABASE_ANON_KEY.includes("PASTE_")) {
+          $("#pageContent").innerHTML = '<div class="notice warning">Konfigurasi Supabase belum lengkap. Periksa nilai Project URL dan Publishable key pada bagian APP_CONFIG di file index.html.</div>';
+          return false;
+        }
+        return true;
+      };
+
+      async function init() {
+        showApp();
+        initTheme();
+        $("#themeToggle").addEventListener("click", toggleTheme);
+        if (!requireConfig()) return;
+        db = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+        });
+        $("#loginForm").addEventListener("submit", login);
+        $("#adminLoginBtn").addEventListener("click", async () => {
+          if (isAdmin()) { await logout(); return; }
+          $("#loginFeedback").textContent = "";
+          $("#loginFeedback").className = "small muted";
+          $("#adminLoginDialog").showModal();
+          setTimeout(() => $("#loginEmail")?.focus(), 100);
+        });
+        $("#mobileMenu").addEventListener("click", () => $(".sidebar").classList.toggle("open"));
+        $$(".nav-link").forEach(btn => btn.addEventListener("click", () => navigate(btn.dataset.page)));
+        $$("[data-close]").forEach(btn => btn.addEventListener("click", () => $("#" + btn.dataset.close).close()));
+        $("#addItemBtn").addEventListener("click", () => addItemRow());
+        $("#itemRows").addEventListener("input", updateTotal);
+        $("#itemRows").addEventListener("click", e => {
+          if (e.target.matches("[data-remove-item]")) {
+            e.target.closest(".item-row").remove();
+            updateTotal();
+          }
+        });
+        $("#recordForm").addEventListener("submit", saveRecord);
+        $("#recordPhotos").addEventListener("change", () => toast(`${$("#recordPhotos").files.length} foto dipilih. Foto akan dikompres saat disimpan.`));
+
+        db.auth.onAuthStateChange((_event, newSession) => {
+          session = newSession;
+          if (!newSession) {
+            profile = null;
+            syncAdminUI();
+            window.setTimeout(() => {
+              loadBase().then(() => navigate(currentPage)).catch(err => toast("Gagal memuat data: " + err.message, true));
+            }, 0);
+          }
+        });
+
+        const { data: { session: s }, error } = await db.auth.getSession();
+        if (error) toast(error.message, true);
+        session = s || null;
+
+        await loadBase();
+        if (session) {
+          await enterApp();
+        } else {
+          syncAdminUI();
+          await navigate("dashboard");
+        }
+        startKeepAlive();
+        requestWakeLock();
+      }
+
+      function withTimeout(promise, ms, label) {
+        return Promise.race([
+          promise,
+          new Promise((_, reject) => window.setTimeout(
+            () => reject(new Error(`${label} melebihi ${Math.round(ms / 1000)} detik. Periksa koneksi internet dan pengaturan Supabase.`)),
+            ms
+          ))
+        ]);
+      }
+
+      async function login(e) {
+        e.preventDefault();
+        const form = e.currentTarget;
+        const email = $("#loginEmail").value.trim();
+        const password = $("#loginPassword").value;
+        const btn = $('button[type="submit"]', form);
+        const feedback = $("#loginFeedback");
+        if (!email || !password) {
+          feedback.textContent = "Email dan password wajib diisi.";
+          feedback.className = "small error";
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Memeriksa...";
+        feedback.textContent = "Menghubungkan ke Supabase...";
+        feedback.className = "small muted";
+        try {
+          const authResult = await withTimeout(db.auth.signInWithPassword({ email, password }), 15000, "Proses login");
+          if (authResult.error) throw authResult.error;
+          const signedSession = authResult.data?.session;
+          if (!signedSession?.user?.id) throw new Error("Supabase tidak mengembalikan sesi login.");
+          feedback.textContent = "Login diterima. Memeriksa hak akses admin...";
+          const profileResult = await withTimeout(
+            db.from("profiles").select("id,email,full_name,role").eq("id", signedSession.user.id).maybeSingle(),
+            12000, "Pemeriksaan profil admin"
+          );
+          if (profileResult.error) throw new Error("Gagal membaca tabel profiles: " + profileResult.error.message);
+          const admin = profileResult.data;
+          if (!admin || admin.role !== "admin") {
+            await db.auth.signOut();
+            session = null;
+            profile = null;
+            throw new Error("Email dan password benar, tetapi role pada tabel profiles bukan admin atau profil tidak dapat ditemukan.");
+          }
+          session = signedSession;
+          profile = admin;
+          $("#adminLoginDialog").close();
+          syncAdminUI();
+          feedback.textContent = "";
+          toast("Login admin berhasil.");
+          await navigate(currentPage);
+        } catch (err) {
+          console.error("Login admin error:", err);
+          const message = err?.message || "Terjadi kesalahan tidak diketahui.";
+          feedback.textContent = message;
+          feedback.className = "small error";
+          toast("Login gagal: " + message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Login Admin";
+        }
+      }
+
+      async function logout() {
+        await db.auth.signOut();
+        session = null;
+        profile = null;
+        syncAdminUI();
+        toast("Anda keluar dari mode admin.");
+        await navigate(currentPage);
+      }
+
+      async function enterApp() {
+        const { data, error } = await db.from("profiles").select("id,email,full_name,role").eq("id", session.user.id).eq("role", "admin").maybeSingle();
+        if (error || !data) {
+          await db.auth.signOut();
+          session = null;
+          profile = null;
+          syncAdminUI();
+          toast("Sesi bukan administrator. Website tetap dapat dilihat publik.", true);
+          await navigate("dashboard");
+          return;
+        }
+        profile = data;
+        syncAdminUI();
+        showApp();
+        await navigate("dashboard");
+      }
+
+      async function loadBase() {
+        try {
+          // Ambil langsung dari tabel members (kolom phone opsional)
+          const m = await db.from("members").select("id,name,is_active").order("name");
+          const a = await db.from("activity_totals").select("*").order("activity_date", { ascending: false }).limit(500);
+          const g = await db.from("gift_items").select("*").order("name");
+
+          if (m.error) {
+            console.error("members error:", m.error);
+            toast("Gagal memuat anggota: " + m.error.message, true);
+          }
+          if (a.error) toast("Gagal memuat catatan: " + a.error.message, true);
+          if (g.error) {
+            console.error("gift_items error:", g.error);
+            gifts = [];
+          } else {
+            gifts = g.data || [];
+          }
+
+          members = (m.data || []).filter(x => x.is_active !== false);
+          activities = a.data || [];
+
+          // Ambil phone kalau kolomnya ada
+          if (members.length) {
+            try {
+              const ids = members.map(x => x.id);
+              const { data: phones } = await db.from("members").select("id,phone").in("id", ids);
+              if (phones) {
+                const map = Object.fromEntries(phones.map(p => [p.id, p.phone]));
+                members.forEach(x => { x.phone = map[x.id] || ""; });
+              }
+            } catch (_) {}
+          }
+
+          const ids = activities.map(x => x.id);
+          itemsByActivity = {};
+          if (ids.length) {
+            const { data, error } = await db.from("activity_items").select("*").in("activity_id", ids).order("created_at");
+            if (!error) (data || []).forEach(it => (itemsByActivity[it.activity_id] ??= []).push(it));
+          }
+        } catch (err) {
+          console.error("loadBase error:", err);
+          throw err;
+        }
+      }
+
+      async function refresh() { await loadBase(); await renderPage(); }
+
+      async function navigate(page) {
+        if (["activity"].includes(page) && !isAdmin()) return;
+        currentPage = page;
+        $$(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+        $("#pageTitle").textContent = ({
+          dashboard: "Dashboard",
+          records: "Catatan Kegiatan",
+          members: "Data Anggota",
+          gifts: "Daftar Barang",
+          reports: "Laporan Bulanan",
+          payments: "Pembayaran",
+          activity: "Aktivitas Admin"
+        })[page] || "Dashboard";
+        $(".sidebar").classList.remove("open");
+        await renderPage();
+      }
+
+      async function renderPage() {
+        const target = $("#pageContent");
+        target.innerHTML = '<div class="loading">Memuat data...</div>';
+        if (currentPage === "dashboard") target.innerHTML = dashboardHTML();
+        else if (currentPage === "records") target.innerHTML = recordsHTML();
+        else if (currentPage === "members") target.innerHTML = membersHTML();
+        else if (currentPage === "gifts") target.innerHTML = giftsHTML();
+        else if (currentPage === "reports") target.innerHTML = reportsHTML();
+        else if (currentPage === "payments") target.innerHTML = paymentsHTML();
+        else if (currentPage === "activity") await renderAudit(target);
+        bindPageEvents();
+        if (currentPage === "dashboard") drawDashboardChart();
+      }
+
+      const monthKey = d => String(d || "").slice(0, 7);
+      const currentMonth = todayWIB().slice(0, 7);
+
+      function dashboardHTML() {
+        const month = activities.filter(a => monthKey(a.activity_date) === currentMonth);
+        const qty = month.reduce((s, a) => s + Number(a.total_quantity || 0), 0);
+        const total = month.reduce((s, a) => s + Number(a.total_amount || 0), 0);
+        const paid = month.reduce((s, a) => s + Number(a.paid_amount || 0), 0);
+        const people = new Set(month.map(a => a.member_name)).size;
+        const recent = activities.slice(0, 6);
+        return `<div class="stats-grid">
+          ${stat("Total pengeluaran bulan ini", money(total), "↗")}
+          ${stat("Jumlah barang bulan ini", qty + " barang", "▣")}
+          ${stat("Sudah dibayar", money(paid), "✓")}
+          ${stat("Anggota aktif bulan ini", people + " orang", "♙")}
+        </div>
+        <section class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">GRAFIK</p><h3>Tren 6 bulan terakhir</h3></div>
+            <span class="pill">Total &amp; Lunas</span>
+          </div>
+          <div class="chart-wrap"><canvas id="dashChart"></canvas></div>
+          <div class="chart-legend">
+            <span><i style="background:var(--accent)"></i> Total tagihan</span>
+            <span><i style="background:var(--primary)"></i> Sudah dibayar</span>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">RINGKASAN</p><h3>Aktivitas terbaru</h3></div>
+            <button class="btn btn-soft btn-small" data-go="records">Lihat semua</button>
+          </div>
+          ${recent.length ? recent.map(activityCard).join("") : empty("Belum ada catatan kegiatan.")}
+        </section>
+        <section class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">PERIODE</p><h3>Rekap bulan berjalan</h3></div>
+            <span class="pill">${currentMonth}</span>
+          </div>
+          <div class="progress-row"><span>Belum dibayar</span><strong>${money(Math.max(0, total - paid))}</strong></div>
+          <div class="progress"><i style="width:${total ? Math.min(100, paid / total * 100) : 0}%"></i></div>
+          <p class="muted small">${total ? Math.round(paid / total * 100) : 0}% dari total tagihan bulan ini telah dibayar.</p>
+        </section>`;
+      }
+
+      function stat(label, value, icon) {
+        return `<article class="stat-card"><div class="stat-icon">${icon}</div><p>${label}</p><strong>${value}</strong></article>`;
+      }
+
+      function activityCard(a) {
+        const photos = Array.isArray(a.photos) ? a.photos : [];
+        return `<article class="activity-row">
+          <div class="activity-thumb">${photos[0] ? `<img src="${escapeHtml(photoUrl(photos[0]))}" alt="Dokumentasi">` : "<span>▧</span>"}</div>
+          <div class="activity-info">
+            <strong>${escapeHtml(a.member_name || "Anggota")}</strong>
+            <p>${escapeHtml(a.address || "-")}</p>
+            <small>${dateFmt(a.activity_date)} · ${Number(a.total_quantity || 0)} barang</small>
+          </div>
+          <div class="activity-value">
+            <strong>${money(a.total_amount)}</strong>
+            <button class="text-btn" data-detail="${a.id}">Detail</button>
+          </div>
+        </article>`;
+      }
+
+      function photoUrl(path) {
+        return db.storage.from(cfg.STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+      }
+
+      function empty(msg) {
+        return `<div class="empty-state"><div>▤</div><strong>${escapeHtml(msg)}</strong></div>`;
+      }
+
+      function drawDashboardChart() {
+        const canvas = $("#dashChart");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const now = new Date();
+        const months = [];
+        for (let i = 5; i >= 0; i--) {
+          const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+          months.push({ key, label: d.toLocaleDateString("id-ID", { month: "short" }), total: 0, paid: 0 });
+        }
+        activities.forEach(a => {
+          const k = monthKey(a.activity_date);
+          const m = months.find(x => x.key === k);
+          if (m) { m.total += Number(a.total_amount || 0); m.paid += Number(a.paid_amount || 0); }
+        });
+
+        const w = rect.width, h = rect.height;
+        const padL = 42, padR = 8, padT = 8, padB = 26;
+        const chartW = w - padL - padR;
+        const chartH = h - padT - padB;
+        const maxVal = Math.max(1, ...months.map(m => m.total));
+        const step = Math.pow(10, Math.floor(Math.log10(maxVal)));
+        const niceMax = Math.ceil(maxVal / step) * step;
+
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const textColor = isDark ? "#6e8091" : "#8496a4";
+        const gridColor = isDark ? "#233240" : "#e4eaf0";
+        const totalColor = isDark ? "#60a5fa" : "#3b82f6";
+        const paidColor = isDark ? "#34d3b0" : "#1a7f6b";
+
+        ctx.font = "10px Inter, sans-serif";
+        ctx.fillStyle = textColor;
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        const gridLines = 4;
+        for (let i = 0; i <= gridLines; i++) {
+          const y = padT + chartH - (chartH / gridLines) * i;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          const val = (niceMax / gridLines) * i;
+          const label = val >= 1000000 ? (val / 1000000).toFixed(1) + "jt" : val >= 1000 ? (val / 1000).toFixed(0) + "rb" : String(val);
+          ctx.fillText(label, 4, y + 3);
+        }
+
+        const groupW = chartW / months.length;
+        const barW = Math.min(20, groupW * 0.32);
+        months.forEach((m, idx) => {
+          const cx = padL + groupW * idx + groupW / 2;
+          const totalH = (m.total / niceMax) * chartH;
+          const paidH = (m.paid / niceMax) * chartH;
+          ctx.fillStyle = totalColor;
+          roundRect(ctx, cx - barW - 2, padT + chartH - totalH, barW, totalH, 3);
+          ctx.fill();
+          ctx.fillStyle = paidColor;
+          roundRect(ctx, cx + 2, padT + chartH - paidH, barW, paidH, 3);
+          ctx.fill();
+          ctx.fillStyle = textColor;
+          ctx.textAlign = "center";
+          ctx.fillText(m.label, cx, h - 7);
+          ctx.textAlign = "left";
+        });
+      }
+      function roundRect(ctx, x, y, w, h, r) {
+        if (h < 0) { y += h; h = -h; }
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function recordsHTML() {
+        return `<section class="panel">
+          <div class="panel-head wrap">
+            <div><p class="eyebrow">ARSIP KEGIATAN</p><h3>Semua catatan</h3><p class="muted small">Catatan dikelompokkan berdasarkan anggota dan periode.</p></div>
+            ${isAdmin() ? '<button class="btn btn-primary" id="newRecordBtn">+ Tambah kegiatan</button>' : ""}
+          </div>
+          <div class="toolbar">
+            <input id="recordSearch" placeholder="Cari nama, alamat, atau barang...">
+            <input id="recordMonth" type="month" value="${currentMonth}">
+            <button class="btn btn-soft btn-small" id="clearRecordFilter">Reset</button>
+          </div>
+          <div id="recordList">${activities.length ? activities.map(activityCard).join("") : empty("Belum ada catatan.")}</div>
+        </section>`;
+      }
+
+      /* ===== ANGGOTA: LIST + EDIT + HAPUS ===== */
+      function membersHTML() {
+        const grouped = {};
+        activities.forEach(a => {
+          const k = a.member_id;
+          grouped[k] ??= { name: a.member_name || "Anggota", qty: 0, total: 0, count: 0 };
+          grouped[k].qty += Number(a.total_quantity || 0);
+          grouped[k].total += Number(a.total_amount || 0);
+          grouped[k].count++;
+        });
+        const cards = members.map(m => {
+          const g = grouped[m.id] || { qty: 0, total: 0, count: 0 };
+          const phone = m.phone || "";
+          return `<article class="member-card">
+            <div class="avatar large">${escapeHtml(m.name.charAt(0).toUpperCase())}</div>
+            <div class="member-main">
+              <strong>${escapeHtml(m.name)}</strong>
+              <small>${g.count} kegiatan · ${g.qty} barang${phone ? " · " + escapeHtml(phone) : ""}</small>
+            </div>
+            <div class="member-total">
+              <strong>${money(g.total)}</strong>
+              <small>Total tercatat</small>
+              <div class="member-actions">
+                <button class="text-btn" data-member-history="${escapeHtml(m.name)}">Riwayat</button>
+                ${isAdmin() ? `
+                  <button class="icon-btn" data-edit-member="${m.id}" title="Edit anggota" aria-label="Edit anggota">✎</button>
+                  <button class="icon-btn" data-delete-member="${m.id}" title="Hapus anggota" aria-label="Hapus anggota">🗑</button>
+                ` : ""}
+              </div>
+            </div>
+          </article>`;
+        }).join("");
+        return `<section class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">DIREKTORI</p><h3>Data anggota</h3></div>
+            ${isAdmin() ? '<button class="btn btn-primary btn-small" id="addMemberBtn">+ Anggota</button>' : ""}
+          </div>
+          <div id="memberList" class="member-list">${cards || empty("Belum ada anggota.")}</div>
+          ${isAdmin() ? `<form id="memberForm" class="inline-form hidden">
+            <input id="newMemberName" placeholder="Nama anggota baru" maxlength="100" required>
+            <button class="btn btn-primary btn-small" type="submit">Simpan</button>
+          </form>` : ""}
+        </section>`;
+      }
+
+      async function addMember(e) {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        if (addingMember) return;
+
+        const form = $("#memberForm");
+        const input = $("#newMemberName");
+        const btn = form.querySelector('button[type="submit"]');
+        const name = input.value.trim();
+        if (!name) return;
+
+        addingMember = true;
+        btn.disabled = true;
+        btn.textContent = "Menyimpan...";
+
+        try {
+          const { data: existing, error: checkErr } = await db
+            .from("members").select("id,name").ilike("name", name).limit(1);
+          if (checkErr) throw checkErr;
+          if (existing && existing.length) {
+            toast(`Anggota "${name}" sudah ada.`, true);
+            return;
+          }
+          const { error } = await db.from("members").insert({ name, is_active: true });
+          if (error) {
+            if (/duplicate key/i.test(error.message)) {
+              toast(`Anggota "${name}" sudah terdaftar (nama unik).`, true);
+            } else {
+              toast("Gagal menambah anggota: " + error.message, true);
+            }
+            return;
+          }
+          toast("Anggota ditambahkan.");
+          input.value = "";
+          form.classList.add("hidden");
+          await refresh();
+        } catch (err) {
+          toast("Gagal menambah anggota: " + err.message, true);
+        } finally {
+          addingMember = false;
+          btn.disabled = false;
+          btn.textContent = "Simpan";
+        }
+      }
+
+      async function editMember(id) {
+        if (!isAdmin()) return;
+        const m = members.find(x => x.id === id);
+        if (!m) return;
+
+        const name = prompt("Nama anggota:", m.name || "");
+        if (name === null) return;
+        const newName = name.trim();
+        if (!newName) { toast("Nama tidak boleh kosong.", true); return; }
+
+        const phone = prompt("Nomor WhatsApp (opsional):", m.phone || "");
+        if (phone === null) return;
+
+        const { data: existing } = await db.from("members").select("id,name").ilike("name", newName).limit(2);
+        if (existing && existing.some(x => x.id !== id)) {
+          toast(`Nama "${newName}" sudah dipakai anggota lain.`, true);
+          return;
+        }
+
+        const payload = { name: newName };
+        const phoneTrim = phone.trim();
+        if (phoneTrim !== (m.phone || "")) payload.phone = phoneTrim;
+
+        try {
+          const { error } = await db.from("members").update(payload).eq("id", id);
+          if (error) throw error;
+          // Sinkronkan nama di activities kalau ada kolom member_name
+          await db.from("activities").update({ member_name: newName }).eq("member_id", id);
+          toast("Anggota diperbarui.");
+          await refresh();
+        } catch (err) {
+          toast("Gagal mengubah anggota: " + err.message, true);
+        }
+      }
+
+      async function deleteMember(id) {
+        if (!isAdmin()) return;
+        const m = members.find(x => x.id === id);
+        if (!m) return;
+
+        const { data: related, error: checkErr } = await db
+          .from("activities").select("id").eq("member_id", id).limit(1);
+        if (checkErr) { toast("Gagal memeriksa keterkaitan: " + checkErr.message, true); return; }
+        if (related && related.length) {
+          toast(`"${m.name}" masih punya catatan kegiatan. Hapus catatannya dulu.`, true);
+          return;
+        }
+
+        if (!confirm(`Hapus anggota "${m.name}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+
+        try {
+          const { error } = await db.from("members").delete().eq("id", id);
+          if (error) throw error;
+          toast("Anggota dihapus.");
+          await refresh();
+        } catch (err) {
+          toast("Gagal menghapus anggota: " + err.message, true);
+        }
+      }
+
+      /* ===== BARANG: LIST + TAMBAH + EDIT + HAPUS ===== */
+      function giftsHTML() {
+        const grid = gifts.length ? `<div class="gift-grid">${gifts.map(g => {
+          const stock = Number(g.stock || 0);
+          const cls = stock <= 0 ? "out" : stock <= 2 ? "low" : "";
+          return `<article class="gift-card" data-gift-id="${g.id}">
+            <div class="gift-icon">🎁</div>
+            <div class="gift-info">
+              <strong>${escapeHtml(g.name)}</strong>
+              <small>${escapeHtml(g.description || "Barang tersedia")}</small>
+            </div>
+            <span class="gift-stock ${cls}">${stock} pcs</span>
+            ${isAdmin() ? `<div class="gift-actions">
+              <button class="icon-btn" data-edit-gift="${g.id}" title="Ubah barang" aria-label="Ubah barang">✎</button>
+              <button class="icon-btn" data-delete-gift="${g.id}" title="Hapus barang" aria-label="Hapus barang">🗑</button>
+            </div>` : ""}
+          </article>`;
+        }).join("")}</div>` : empty("Belum ada data barang. Admin dapat menambahkan barang baru.");
+
+        return `<section class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">INVENTARIS</p><h3>Barang tersedia</h3><p class="muted small">Daftar barang yang bisa dikeluarkan untuk kegiatan.</p></div>
+            ${isAdmin() ? '<button class="btn btn-primary btn-small" id="addGiftBtn">+ Tambah barang</button>' : ""}
+          </div>
+          ${grid}
+        </section>`;
+      }
+
+      async function openGiftForm(id = null) {
+        if (!isAdmin()) return;
+        const g = id ? gifts.find(x => x.id === id) : null;
+        const name = prompt("Nama barang:", g?.name || "");
+        if (name === null) return;
+        const desc = prompt("Deskripsi singkat (opsional):", g?.description || "");
+        if (desc === null) return;
+        const stockRaw = prompt("Jumlah stok (angka):", String(g?.stock ?? 0));
+        if (stockRaw === null) return;
+        const stock = Number(stockRaw);
+        if (!name.trim() || !Number.isFinite(stock) || stock < 0) {
+          toast("Nama barang dan stok harus valid.", true);
+          return;
+        }
+        await saveGift({ id: g?.id, name: name.trim(), description: (desc || "").trim(), stock: Math.floor(stock) });
+      }
+
+      async function saveGift(payload) {
+        try {
+          let error;
+          if (payload.id) {
+            ({ error } = await db.from("gift_items").update({
+              name: payload.name, description: payload.description, stock: payload.stock
+            }).eq("id", payload.id));
+          } else {
+            ({ error } = await db.from("gift_items").insert({
+              name: payload.name, description: payload.description, stock: payload.stock
+            }));
+          }
+          if (error) throw error;
+          toast(payload.id ? "Barang diperbarui." : "Barang ditambahkan.");
+          await refresh();
+        } catch (err) {
+          toast("Gagal menyimpan barang: " + err.message, true);
+        }
+      }
+
+      async function deleteGift(id) {
+        if (!isAdmin()) return;
+        const g = gifts.find(x => x.id === id);
+        if (!g) return;
+        if (!confirm(`Hapus barang "${g.name}"? Tindakan ini tidak dapat dibatalkan.`)) return;
+        try {
+          const { error } = await db.from("gift_items").delete().eq("id", id);
+          if (error) throw error;
+          toast("Barang dihapus.");
+          await refresh();
+        } catch (err) {
+          toast("Gagal menghapus barang: " + err.message, true);
+        }
+      }
+
+      function reportsHTML() {
+        const months = {};
+        activities.forEach(a => {
+          const k = monthKey(a.activity_date);
+          if (!k) return;
+          months[k] ??= { count: 0, qty: 0, total: 0, paid: 0 };
+          months[k].count++;
+          months[k].qty += Number(a.total_quantity || 0);
+          months[k].total += Number(a.total_amount || 0);
+          months[k].paid += Number(a.paid_amount || 0);
+        });
+        const rows = Object.entries(months).sort((a, b) => b[0].localeCompare(a[0])).map(([k, v]) =>
+          `<tr>
+            <td><strong>${monthLabel(k)}</strong></td>
+            <td>${v.count}</td>
+            <td>${v.qty}</td>
+            <td>${money(v.total)}</td>
+            <td>${money(v.paid)}</td>
+            <td>${money(v.total - v.paid)}</td>
+          </tr>`
+        ).join("");
+        return `<section class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">REKAP BERKALA</p><h3>Laporan bulanan</h3></div>
+            <div class="export-actions">
+              <button class="btn btn-soft btn-small" id="exportExcel">Unduh Excel</button>
+              <button class="btn btn-soft btn-small" id="exportPdf">Cetak / PDF</button>
+            </div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Bulan</th><th>Kegiatan</th><th>Barang</th><th>Total</th><th>Lunas</th><th>Sisa</th></tr></thead>
+            <tbody>${rows || '<tr><td colspan="6">Belum ada data.</td></tr>'}</tbody>
+          </table></div>
+          <h4 class="subheading">Rincian per anggota</h4>
+          <div class="toolbar"><input id="reportMonth" type="month" value="${currentMonth}"></div>
+          <div id="memberReport">${memberReportHTML(currentMonth)}</div>
+        </section>`;
+      }
+
+      function monthLabel(k) {
+        const [y, m] = k.split("-").map(Number);
+        return new Date(y, m - 1, 1).toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+      }
+
+      function memberReportHTML(k) {
+        const g = {};
+        activities.filter(a => monthKey(a.activity_date) === k).forEach(a => {
+          const id = a.member_id;
+          g[id] ??= { name: a.member_name || "Anggota", qty: 0, total: 0, paid: 0 };
+          g[id].qty += Number(a.total_quantity || 0);
+          g[id].total += Number(a.total_amount || 0);
+          g[id].paid += Number(a.paid_amount || 0);
+        });
+        const rows = Object.values(g).map(x => `
+          <tr>
+            <td>${escapeHtml(x.name)}</td>
+            <td>${x.qty}</td>
+            <td>${money(x.total)}</td>
+            <td>${money(x.paid)}</td>
+            <td>${money(x.total - x.paid)}</td>
+          </tr>`).join("");
+        return `<div class="table-wrap"><table>
+          <thead><tr><th>Anggota</th><th>Barang</th><th>Total</th><th>Lunas</th><th>Sisa</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="5">Tidak ada aktivitas pada bulan ini.</td></tr>'}</tbody>
+        </table></div>`;
+      }
+
+      function paymentsHTML() {
+        const rows = activities.map(a => {
+          const lunas = Number(a.paid_amount) >= Number(a.total_amount) && Number(a.total_amount) > 0;
+          const waBtn = !lunas ? `<button class="text-btn" data-wa="${a.id}">Kirim WA</button>` : "";
+          return `<tr>
+            <td>${escapeHtml(a.member_name || "-")}</td>
+            <td>${dateFmt(a.activity_date)}</td>
+            <td>${money(a.total_amount)}</td>
+            <td>${money(a.paid_amount)}</td>
+            <td><span class="status ${lunas ? "paid" : "unpaid"}">${lunas ? "Lunas" : "Belum lunas"}</span></td>
+            <td>
+              ${isAdmin() ? `<button class="text-btn" data-payment="${a.id}">Atur</button>` : ""}
+              ${waBtn}
+            </td>
+          </tr>`;
+        }).join("");
+        return `<section class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">MONITORING TAGIHAN</p><h3>Pembayaran per kegiatan</h3></div>
+          </div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Anggota</th><th>Tanggal</th><th>Tagihan</th><th>Dibayar</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody>${rows || '<tr><td colspan="6">Belum ada data.</td></tr>'}</tbody>
+          </table></div>
+        </section>`;
+      }
+
+      function sendWhatsApp(id) {
+        const a = activities.find(x => x.id === id);
+        if (!a) return;
+        const member = members.find(m => m.id === a.member_id);
+        const phoneRaw = member?.phone || "";
+        let phone = phoneRaw.replace(/[^0-9]/g, "");
+        if (phone.startsWith("0")) phone = (cfg.WHATSAPP_COUNTRY_CODE || "62") + phone.slice(1);
+        else if (phone && !phone.startsWith(cfg.WHATSAPP_COUNTRY_CODE || "62")) phone = (cfg.WHATSAPP_COUNTRY_CODE || "62") + phone;
+        const sisa = Number(a.total_amount) - Number(a.paid_amount);
+        const pesan = `Halo ${a.member_name || "anggota"},\n\n` +
+          `Berikut tagihan kegiatan Sebro ITC BSD:\n` +
+          `Tanggal: ${dateFmt(a.activity_date)}\n` +
+          `Alamat: ${a.address || "-"}\n` +
+          `Jumlah barang: ${Number(a.total_quantity || 0)}\n` +
+          `Total tagihan: ${money(a.total_amount)}\n` +
+          `Sudah dibayar: ${money(a.paid_amount)}\n` +
+          `Sisa yang harus dibayar: ${money(sisa)}\n\n` +
+          `Mohon segera diselesaikan. Terima kasih 🙏`;
+        const url = phone
+          ? `https://wa.me/${phone}?text=${encodeURIComponent(pesan)}`
+          : `https://wa.me/?text=${encodeURIComponent(pesan)}`;
+        window.open(url, "_blank");
+        if (!phone) toast("Nomor WA anggota belum tersedia. Pesan dibuka tanpa tujuan.", true);
+      }
+
+      async function renderAudit(target) {
+        const { data, error } = await db.from("activity_logs").select("*").order("created_at", { ascending: false }).limit(100);
+        target.innerHTML = `<section class="panel">
+          <div class="panel-head">
+            <div><p class="eyebrow">KEAMANAN & TRANSPARANSI</p><h3>Aktivitas admin</h3></div>
+          </div>
+          ${error ? `<div class="notice warning">${escapeHtml(error.message)}</div>` :
+            (data || []).map(x => `<div class="audit-row">
+              <strong>${escapeHtml(x.action)}</strong>
+              <span>${escapeHtml(x.table_name)} · ${dateFmt(x.created_at?.slice(0, 10))}</span>
+              <small>${escapeHtml(x.actor_email || "Admin")}</small>
+            </div>`).join("") || empty("Belum ada aktivitas.")}
+        </section>`;
+      }
+
+      function bindPageEvents() {
+        $$("[data-go]").forEach(b => b.onclick = () => navigate(b.dataset.go));
+        $$("[data-detail]").forEach(b => b.onclick = () => showDetail(b.dataset.detail));
+        $$("[data-member-history]").forEach(b => b.onclick = async () => {
+          const name = b.dataset.memberHistory;
+          await navigate("records");
+          if ($("#recordSearch")) { $("#recordSearch").value = name; filterRecords(); }
+        });
+        if ($("#newRecordBtn")) $("#newRecordBtn").onclick = () => openRecord();
+        if ($("#addMemberBtn")) $("#addMemberBtn").onclick = () => $("#memberForm").classList.toggle("hidden");
+        if ($("#memberForm")) $("#memberForm").onsubmit = addMember;
+        if ($("#addGiftBtn")) $("#addGiftBtn").onclick = () => openGiftForm();
+        if ($("#recordSearch")) $("#recordSearch").oninput = filterRecords;
+        if ($("#recordMonth")) $("#recordMonth").onchange = filterRecords;
+        if ($("#clearRecordFilter")) $("#clearRecordFilter").onclick = () => {
+          $("#recordSearch").value = "";
+          $("#recordMonth").value = "";
+          filterRecords();
+        };
+        if ($("#reportMonth")) $("#reportMonth").onchange = () => $("#memberReport").innerHTML = memberReportHTML($("#reportMonth").value);
+        if ($("#exportExcel")) $("#exportExcel").onclick = exportExcel;
+        if ($("#exportPdf")) $("#exportPdf").onclick = exportPDF;
+        $$("[data-payment]").forEach(b => b.onclick = () => setPayment(b.dataset.payment));
+        $$("[data-wa]").forEach(b => b.onclick = () => sendWhatsApp(b.dataset.wa));
+        $$("[data-edit-gift]").forEach(b => b.onclick = () => openGiftForm(b.dataset.editGift));
+        $$("[data-delete-gift]").forEach(b => b.onclick = () => deleteGift(b.dataset.deleteGift));
+        $$("[data-edit-member]").forEach(b => b.onclick = () => editMember(b.dataset.editMember));
+        $$("[data-delete-member]").forEach(b => b.onclick = () => deleteMember(b.dataset.deleteMember));
+      }
+
+      function filterRecords() {
+        const q = ($("#recordSearch")?.value || "").toLowerCase();
+        const m = $("#recordMonth")?.value || "";
+        const filtered = activities.filter(a =>
+          (!m || monthKey(a.activity_date) === m) &&
+          (`${a.member_name} ${a.address} ${(itemsByActivity[a.id] || []).map(x => x.item_name).join(" ")}`).toLowerCase().includes(q)
+        );
+        $("#recordList").innerHTML = filtered.map(activityCard).join("") || empty("Catatan tidak ditemukan.");
+        $$("[data-detail]").forEach(b => b.onclick = () => showDetail(b.dataset.detail));
+      }
+
+      function addItemRow(item = {}) {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <input class="item-name" placeholder="Nama barang" maxlength="100" value="${escapeHtml(item.item_name || "")}" required>
+          <input class="item-qty" type="number" min="1" max="999" value="${Number(item.quantity || 1)}" required aria-label="Jumlah">
+          <span class="item-price">${money(cfg.UNIT_PRICE || 25000)}</span>
+          <button type="button" class="remove-item" data-remove-item aria-label="Hapus barang">×</button>`;
+        $("#itemRows").append(row);
+        updateTotal();
+      }
+
+      function updateTotal() {
+        const rows = $$(".item-row");
+        let q = 0;
+        rows.forEach(r => q += Math.max(0, Number($(".item-qty", r).value || 0)));
+        $("#totalQty").textContent = `${q} barang`;
+        $("#totalAmount").textContent = money(q * (cfg.UNIT_PRICE || 25000));
+      }
+
+      async function openRecord(id = null) {
+        if (!isAdmin()) return;
+        $("#recordForm").reset();
+        $("#recordId").value = id || "";
+        $("#recordDate").value = todayWIB();
+        $("#itemRows").innerHTML = "";
+        editingPhotos = [];
+        $("#recordMember").innerHTML = '<option value="">Pilih anggota</option>' + members.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join("");
+        $("#existingPhotos").innerHTML = "";
+        $("#recordDialogTitle").textContent = id ? "Edit kegiatan" : "Tambah kegiatan";
+        if (id) {
+          const a = activities.find(x => x.id === id);
+          if (!a) return;
+          $("#recordMember").value = a.member_id;
+          $("#recordDate").value = a.activity_date;
+          $("#recordAddress").value = a.address || "";
+          $("#recordNotes").value = a.notes || "";
+          editingPhotos = Array.isArray(a.photos) ? [...a.photos] : [];
+          (itemsByActivity[id] || []).forEach(x => addItemRow(x));
+          $("#paymentStatus").value = Number(a.paid_amount) >= Number(a.total_amount) && Number(a.total_amount) > 0 ? "paid" : "unpaid";
+          $("#existingPhotos").innerHTML = editingPhotos.map((p, i) => `<div class="photo-chip"><img src="${escapeHtml(photoUrl(p))}" alt="Foto"><button type="button" data-remove-photo="${i}">×</button></div>`).join("");
+          $$("[data-remove-photo]").forEach(b => b.onclick = () => {
+            editingPhotos.splice(Number(b.dataset.removePhoto), 1);
+            b.closest(".photo-chip").remove();
+          });
+        } else addItemRow();
+        $("#recordDialog").showModal();
+      }
+
+      async function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          const img = new Image(), url = URL.createObjectURL(file);
+          img.onload = () => {
+            const max = 1600, scale = Math.min(1, max / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(blob => {
+              URL.revokeObjectURL(url);
+              blob ? resolve(blob) : reject(new Error("Gagal memproses foto"));
+            }, "image/jpeg", 0.82);
+          };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("File gambar tidak valid")); };
+          img.src = url;
+        });
+      }
+
+      async function uploadPhotos(files) {
+        const paths = [];
+        for (const file of files) {
+          if (!file.type.startsWith("image/")) throw new Error("Hanya file gambar yang diperbolehkan.");
+          if (file.size > 12 * 1024 * 1024) throw new Error("Ukuran foto maksimal 12 MB sebelum kompresi.");
+          const blob = await compressImage(file);
+          const path = `${session.user.id}/${crypto.randomUUID()}.jpg`;
+          const { error } = await db.storage.from(cfg.STORAGE_BUCKET).upload(path, blob, { contentType: "image/jpeg", upsert: false });
+          if (error) throw error;
+          paths.push(path);
+        }
+        return paths;
+      }
+
+      async function adjustStockForItems(items, direction) {
+        const grouped = {};
+        items.forEach(it => {
+          const key = (it.item_name || "").trim().toLowerCase();
+          if (!key) return;
+          grouped[key] = (grouped[key] || 0) + Number(it.quantity || 0);
+        });
+        const updates = [];
+        for (const [key, qty] of Object.entries(grouped)) {
+          const gift = gifts.find(g => (g.name || "").trim().toLowerCase() === key);
+          if (!gift) continue;
+          const next = Number(gift.stock || 0) + direction * qty;
+          updates.push({ id: gift.id, stock: Math.max(0, next) });
+        }
+        for (const u of updates) {
+          const { error } = await db.from("gift_items").update({ stock: u.stock }).eq("id", u.id);
+          if (error) throw error;
+        }
+      }
+
+      async function saveRecord(e) {
+        e.preventDefault();
+        if (!isAdmin()) return;
+        const id = $("#recordId").value;
+        const memberId = $("#recordMember").value;
+        const rows = $$(".item-row").map(r => ({
+          item_name: $(".item-name", r).value.trim(),
+          quantity: Number($(".item-qty", r).value),
+          unit_price: Number(cfg.UNIT_PRICE || 25000)
+        }));
+        if (!memberId || !rows.length || rows.some(x => !x.item_name || !Number.isInteger(x.quantity) || x.quantity < 1)) {
+          toast("Lengkapi anggota dan daftar barang.", true);
+          return;
+        }
+        const btn = $('button[type="submit"]', e.currentTarget);
+        btn.disabled = true;
+        btn.textContent = "Menyimpan...";
+        try {
+          const newPhotos = await uploadPhotos([...$("#recordPhotos").files]);
+          const photos = [...editingPhotos, ...newPhotos];
+          const payload = {
+            member_id: memberId,
+            activity_date: $("#recordDate").value,
+            address: $("#recordAddress").value.trim(),
+            notes: $("#recordNotes").value.trim(),
+            photos
+          };
+          let activityId = id;
+          let oldItems = [];
+          if (id) {
+            oldItems = itemsByActivity[id] || [];
+            const { error } = await db.from("activities").update(payload).eq("id", id);
+            if (error) throw error;
+            const { error: delErr } = await db.from("activity_items").delete().eq("activity_id", id);
+            if (delErr) throw delErr;
+          } else {
+            const { data, error } = await db.from("activities").insert(payload).select("id").single();
+            if (error) throw error;
+            activityId = data.id;
+          }
+          const { error: itemErr } = await db.from("activity_items").insert(rows.map(x => ({ ...x, activity_id: activityId })));
+          if (itemErr) throw itemErr;
+
+          if (id && oldItems.length) await adjustStockForItems(oldItems, +1);
+          await adjustStockForItems(rows, -1);
+
+          const { data: totals } = await db.from("activity_totals").select("total_amount").eq("id", activityId).single();
+          const paid = $("#paymentStatus").value === "paid" ? Number(totals?.total_amount || rows.reduce((s, x) => s + x.quantity * x.unit_price, 0)) : 0;
+          const { error: payErr } = await db.from("payments").upsert({ activity_id: activityId, paid_amount: paid, updated_by: session.user.id }, { onConflict: "activity_id" });
+          if (payErr) throw payErr;
+          $("#recordDialog").close();
+          toast("Catatan berhasil disimpan. Stok barang telah disesuaikan.");
+          await refresh();
+        } catch (err) {
+          toast("Gagal menyimpan: " + err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Simpan Catatan";
+        }
+      }
+
+      async function showDetail(id) {
+        const a = activities.find(x => x.id === id);
+        if (!a) return;
+        const items = itemsByActivity[id] || [];
+        const photos = Array.isArray(a.photos) ? a.photos : [];
+        const lunas = Number(a.paid_amount) >= Number(a.total_amount) && Number(a.total_amount) > 0;
+        $("#detailTitle").textContent = a.member_name || "Detail kegiatan";
+        $("#detailBody").innerHTML = `
+          <div class="detail-meta">
+            <span>${dateFmt(a.activity_date)}</span>
+            <span>${escapeHtml(a.address || "-")}</span>
+          </div>
+          <div class="detail-items">${items.map(x => `<div><span>${escapeHtml(x.item_name)} × ${x.quantity}</span><strong>${money(x.quantity * x.unit_price)}</strong></div>`).join("")}</div>
+          <div class="detail-total"><span>${a.total_quantity} barang</span><strong>${money(a.total_amount)}</strong></div>
+          ${a.notes ? `<p class="muted">${escapeHtml(a.notes)}</p>` : ""}
+          <div class="detail-photos">${photos.map(p => `<img src="${escapeHtml(photoUrl(p))}" alt="Dokumentasi">`).join("")}</div>
+          ${!lunas ? `<div class="modal-actions"><button class="btn btn-soft" id="waDetail">Kirim WA</button></div>` : ""}
+          ${isAdmin() ? `<div class="modal-actions">
+            <button class="btn btn-soft" id="editDetail">Edit catatan</button>
+            <button class="btn btn-danger" id="deleteDetail">Hapus</button>
+          </div>` : ""}`;
+        $("#detailDialog").showModal();
+        if ($("#waDetail")) $("#waDetail").onclick = () => sendWhatsApp(id);
+        if (isAdmin()) {
+          $("#editDetail").onclick = () => { $("#detailDialog").close(); openRecord(id); };
+          $("#deleteDetail").onclick = async () => {
+            if (!confirm("Hapus catatan ini? Stok barang akan dikembalikan. Rincian barang dan pembayaran juga dihapus.")) return;
+            try {
+              const oldItems = itemsByActivity[id] || [];
+              const { error } = await db.from("activities").delete().eq("id", id);
+              if (error) { toast(error.message, true); return; }
+              if (oldItems.length) await adjustStockForItems(oldItems, +1);
+              $("#detailDialog").close();
+              toast("Catatan dihapus. Stok barang dikembalikan.");
+              await refresh();
+            } catch (err) {
+              toast("Gagal menghapus: " + err.message, true);
+            }
+          };
+        }
+      }
+
+      async function setPayment(id) {
+        const a = activities.find(x => x.id === id);
+        if (!a) return;
+        const raw = prompt(`Masukkan jumlah pembayaran (maksimal ${money(a.total_amount)}):`, String(a.total_amount));
+        if (raw === null) return;
+        const amount = Number(raw);
+        if (!Number.isFinite(amount) || amount < 0 || amount > Number(a.total_amount)) {
+          toast("Nominal pembayaran tidak valid.", true);
+          return;
+        }
+        const { error } = await db.from("payments").upsert({ activity_id: id, paid_amount: amount, updated_by: session.user.id }, { onConflict: "activity_id" });
+        if (error) { toast(error.message, true); return; }
+        toast("Pembayaran diperbarui.");
+        await refresh();
+      }
+
+      function exportRows() {
+        return [
+          ["Bulan", "Nama Anggota", "Tanggal", "Alamat", "Jumlah Barang", "Total (Rp)", "Dibayar (Rp)", "Sisa (Rp)"],
+          ...activities.map(a => [
+            monthKey(a.activity_date), a.member_name, a.activity_date, a.address,
+            a.total_quantity, a.total_amount, a.paid_amount,
+            Number(a.total_amount) - Number(a.paid_amount)
+          ])
+        ];
+      }
+
+      function exportExcel() {
+        if (!window.XLSX) { toast("Library Excel belum termuat. Coba muat ulang halaman.", true); return; }
+        const ws = XLSX.utils.aoa_to_sheet(exportRows());
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, "Laporan Kegiatan");
+        XLSX.writeFile(wb, `laporan-gift-sebro-${todayWIB()}.xlsx`);
+      }
+
+      function exportPDF() {
+        const rows = exportRows();
+        const win = window.open("", "_blank");
+        if (!win) { toast("Izinkan pop-up browser untuk membuat PDF.", true); return; }
+        const body = rows.slice(1).map(r => `<tr>${r.map(v => `<td>${escapeHtml(v)}</td>`).join("")}</tr>`).join("");
+        win.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Laporan Gift Sebro</title><style>
+          body{font:12px Arial,sans-serif;padding:28px;color:#17212b}
+          h1{font-size:18px;margin-bottom:4px}
+          p{color:#667;margin-top:0}
+          table{border-collapse:collapse;width:100%;margin-top:20px}
+          th,td{border:1px solid #d8dee4;padding:8px;text-align:left;font-size:10px}
+          th{background:#eef2f5}
+          @media print{body{padding:0}@page{size:landscape;margin:12mm}}
+        </style></head><body>
+          <h1>CATATAN PENGELUARAN GIFT SEBRO ITC BSD</h1>
+          <p>Laporan dibuat: ${escapeHtml(todayWIB())} (WIB)</p>
+          <table><thead><tr>${rows[0].map(v => `<th>${escapeHtml(v)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>
+          <script>window.onload=()=>window.print()<\/script>
+        </body></html>`);
+        win.document.close();
+      }
+
+      let keepAliveTimer = null;
+      let autoRefreshTimer = null;
+      let isRefreshing = false;
+
+      function setOnlineStatus(online) {
+        const dot = $(".live-dot");
+        if (!dot) return;
+        dot.classList.toggle("offline", !online);
+        dot.textContent = online ? "Online" : "Offline";
+      }
+
+      async function heartbeat() {
+        if (!db) return;
+        if (!navigator.onLine) { setOnlineStatus(false); return; }
+        try {
+          const { error } = await db.from("gift_items").select("id").limit(1);
+          if (error && /JWT|token|expired/i.test(error.message)) {
+            const { data, refreshErr } = await db.auth.refreshSession();
+            if (refreshErr || !data?.session) {
+              session = null;
+              profile = null;
+              syncAdminUI();
+              toast("Sesi admin berakhir. Silakan login kembali.", true);
+            } else {
+              session = data.session;
+            }
+          }
+          setOnlineStatus(true);
+        } catch (err) {
+          setOnlineStatus(false);
+        }
+      }
+
+      async function silentRefresh() {
+        if (isRefreshing || !navigator.onLine) return;
+        isRefreshing = true;
+        try {
+          await loadBase();
+          if (currentPage === "dashboard") {
+            $("#pageContent").innerHTML = dashboardHTML();
+            bindPageEvents();
+            drawDashboardChart();
+          } else if (currentPage === "records") {
+            $("#pageContent").innerHTML = recordsHTML();
+            bindPageEvents();
+          } else if (currentPage === "members") {
+            $("#pageContent").innerHTML = membersHTML();
+            bindPageEvents();
+          } else if (currentPage === "gifts") {
+            $("#pageContent").innerHTML = giftsHTML();
+            bindPageEvents();
+          } else if (currentPage === "reports") {
+            $("#pageContent").innerHTML = reportsHTML();
+            bindPageEvents();
+          } else if (currentPage === "payments") {
+            $("#pageContent").innerHTML = paymentsHTML();
+            bindPageEvents();
+          }
+        } catch (err) {
+          console.warn("Auto-refresh gagal:", err);
+        } finally {
+          isRefreshing = false;
+        }
+      }
+
+      function startKeepAlive() {
+        stopKeepAlive();
+        keepAliveTimer = setInterval(heartbeat, 45 * 1000);
+        autoRefreshTimer = setInterval(silentRefresh, 90 * 1000);
+        heartbeat();
+      }
+
+      function stopKeepAlive() {
+        if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+        if (autoRefreshTimer) { clearInterval(autoRefreshTimer); autoRefreshTimer = null; }
+      }
+
+      window.addEventListener("online", () => {
+        setOnlineStatus(true);
+        toast("Koneksi kembali online.");
+        silentRefresh();
+      });
+      window.addEventListener("offline", () => {
+        setOnlineStatus(false);
+        toast("Koneksi terputus. Website akan sinkron saat online.", true);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          stopKeepAlive();
+        } else {
+          startKeepAlive();
+          silentRefresh();
+        }
+      });
+
+      let wakeLock = null;
+      async function requestWakeLock() {
+        try {
+          if ("wakeLock" in navigator && document.visibilityState === "visible") {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeLock.addEventListener("release", () => { wakeLock = null; });
+          }
+        } catch (err) {}
+      }
+
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (currentPage === "dashboard") drawDashboardChart();
+        }, 150);
+      });
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="adminLoginDialog" class="modal login-modal">
+    <form id="loginForm" class="modal-card">
+      <div class="modal-head">
+        <div><p class="eyebrow">AREA ADMIN</p><h3>Login Administrator</h3></div>
+        <button type="button" class="icon-btn" data-close="adminLoginDialog" aria-label="Tutup">×</button>
+      </div>
+      <p class="muted small">Halaman laporan dapat dilihat siapa saja. Login hanya diperlukan untuk mengelola catatan.</p>
+      <label>Email admin<input id="loginEmail" type="email" autocomplete="username" placeholder="email admin" required></label>
+      <label>Password admin<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required></label>
+      <p id="loginFeedback" class="small muted" role="status" aria-live="polite"></p>
+      <button class="btn btn-primary full" type="submit">Login Admin</button>
+    </form>
+  </dialog>
+
+  <div id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="side-brand">
+        <div class="brand-mark">CG</div>
+        <div><strong>Catatan Gift</strong><small>Sebro ITC BSD</small></div>
+      </div>
+      <nav class="nav-list" aria-label="Navigasi utama">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="records"><span>▤</span> Catatan Kegiatan</button>
+        <button class="nav-link" data-page="members"><span>♙</span> Data Anggota</button>
+        <button class="nav-link" data-page="gifts"><span>🎁</span> Daftar Barang</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Laporan Bulanan</button>
+        <button class="nav-link" data-page="payments"><span>◇</span> Pembayaran</button>
+        <button class="nav-link admin-only" data-page="activity"><span>◷</span> Aktivitas Admin</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="user-mini admin-only hidden">
+          <div class="avatar" id="userAvatar">A</div>
+          <div><strong id="userEmail">Administrator</strong><small id="userRole">Admin aktif</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MONITORING PENGELUARAN</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="top-actions">
+          <span class="live-dot">Online</span>
+          <button id="themeToggle" class="theme-toggle" aria-label="Ganti tema">☾</button>
+          <button id="adminLoginBtn" class="btn btn-primary btn-small">Login Admin</button>
+          <button id="mobileMenu" class="icon-btn" aria-label="Buka menu">☰</button>
+        </div>
+      </header>
+      <div id="pageContent" class="page-content">
+        <div class="loading">Memuat data...</div>
+      </div>
+      <footer>CATATAN PENGELUARAN GIFT SEBRO ITC BSD <span>·</span> Waktu Indonesia Barat (WIB)</footer>
+    </section>
+  </div>
+
+  <dialog id="recordDialog" class="modal">
+    <form id="recordForm" class="modal-card">
+      <div class="modal-head">
+        <div><p class="eyebrow">FORM ADMIN</p><h3 id="recordDialogTitle">Tambah kegiatan</h3></div>
+        <button type="button" class="icon-btn" data-close="recordDialog">×</button>
+      </div>
+      <input id="recordId" type="hidden">
+      <div class="form-grid">
+        <label>Nama anggota <select id="recordMember" required><option value="">Pilih anggota</option></select></label>
+        <label>Tanggal kegiatan <input id="recordDate" type="date" required></label>
+        <label class="span-2">Alamat / lokasi sebar brosur <input id="recordAddress" maxlength="500" placeholder="Contoh: Area BSD, Tangerang Selatan" required></label>
+        <label class="span-2">Catatan tambahan <textarea id="recordNotes" rows="2" placeholder="Keterangan opsional"></textarea></label>
+      </div>
+      <div class="section-line">
+        <strong>Barang yang dikeluarkan</strong>
+        <button id="addItemBtn" type="button" class="btn btn-soft btn-small">+ Tambah barang</button>
+      </div>
+      <p class="muted small" style="margin:0 0 8px;">Gunakan nama barang yang sama dengan Daftar Barang agar stok berkurang otomatis.</p>
+      <div id="itemRows" class="item-rows"></div>
+      <div class="total-strip"><span id="totalQty">0 barang</span><strong id="totalAmount">Rp0</strong></div>
+      <label class="upload-label">Foto dokumentasi
+        <input id="recordPhotos" type="file" accept="image/*" multiple>
+        <small>JPG, PNG atau WebP. Kompresi gambar dilakukan sebelum upload.</small>
+      </label>
+      <div id="existingPhotos" class="photo-preview"></div>
+      <label>Status pembayaran
+        <select id="paymentStatus"><option value="unpaid">Belum Bayar</option><option value="paid">Lunas</option></select>
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="recordDialog">Batal</button>
+        <button class="btn btn-primary" type="submit">Simpan Catatan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><p class="eyebrow">DETAIL KEGIATAN</p><h3 id="detailTitle">Rincian kegiatan</h3></div>
+        <button class="icon-btn" data-close="detailDialog">×</button>
+      </div>
+      <div id="detailBody"></div>
+    </div>
+  </dialog>
+</body>
+</html>
